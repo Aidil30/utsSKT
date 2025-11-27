@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package geometry;
+
+service GeometryCalculator {
+  rpc Square    (SquareRequest)    returns (GeometryResponse);
+  rpc Rectangle (RectangleRequest) returns (GeometryResponse);
+  rpc Triangle  (TriangleRequest)  returns (GeometryResponse);
+  rpc Circle    (CircleRequest)    returns (GeometryResponse);
+}
+
+message SquareRequest {
+  double sisi = 1;
+}
+
+message RectangleRequest {
+  double panjang = 1;
+  double lebar   = 2;
+}
+
+message TriangleRequest {
+  double alas   = 1;
+  double tinggi = 2;
+}
+
+message CircleRequest {
+  double radius = 1;
+}
+
+message GeometryResponse {
+  double result = 1;
+}
+ 
